@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <h1>AI Assistant</h1>
+    <div class="container">
+    <div id="ask">
+        <h3>AI Chatbot</h3>
+    <form action="/ask" id="ask-form" method="post">
+       <input placeholder="Ask Anything" name="query" type="text" required>
+       <button type="submit" id="ask-btn">Ask <i class="fa-solid fa-circle-arrow-up"></i></button>
+    </form>
+    <p id="ask-loading" class="loading">Processing <i class="fa-solid fa-spinner"></i></p>
+    {% if response %}
+    <div id="query-response"><p>{{ response | safe }}</p></div>
+    {% endif %}
+    </div>
+
+    <br><br>
+
+    <div id="summarize">
+         <h3>Email Summarizer</h3>
+    <form action="/summarize" method="post" id="summary-form">
+       <textarea placeholder="Paste the email for quick summarization" name="email" type="text" required></textarea>
+       <button type="submit" id="summary-btn">Summarize<i class="fa-solid fa-circle-arrow-up"></i></button>
+    </form>
+    <p id="summary-loading" class="loading">Processing <i class="fa-solid fa-spinner"></i></p>
+    {% if summary %}
+    <div id="summary-response"><p>{{ summary | safe}}</p></div>
+    {% endif %}
+    </div>
+    </div>
+    </div>
+
+    <script>
+
+const askForm = document.getElementById("ask-form");
+const askBtn = document.getElementById("ask-btn");
+const askLoading = document.getElementById("ask-loading");
+
+askForm.addEventListener("submit", () => {
+
+    askBtn.disabled = true;
+
+    askBtn.innerHTML =
+    'Processing <i class="fa-solid fa-spinner fa-spin"></i>';
+
+    askLoading.style.display = "block";
+});
+
+
+
+const summaryForm = document.getElementById("summary-form");
+const summaryBtn = document.getElementById("summary-btn");
+const summaryLoading = document.getElementById("summary-loading");
+
+summaryForm.addEventListener("submit", () => {
+
+    summaryBtn.disabled = true;
+
+    summaryBtn.innerHTML =
+    'Processing <i class="fa-solid fa-spinner fa-spin"></i>';
+
+    summaryLoading.style.display = "block";
+});
+
+</script>
+</body>
+</html>
